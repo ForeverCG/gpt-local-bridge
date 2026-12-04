@@ -1,37 +1,52 @@
 # GPT Local Bridge
 
-面向 **ChatGPT 网页端**的 Windows 本地 MCP 桥。它配有本机工作台，默认只读，免费使用无需激活码。
+**让 ChatGPT 网页端读取、搜索你授权的 Windows 文件，还能预览本地图片。** 本地工作台管理连接和权限。免费版无需激活码，默认只读。
 
-[下载 Windows x64 v1.0.0](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.0) · [快速开始 PDF](免费版本地桥-新人图文接入说明.pdf) · [反馈问题](https://github.com/ForeverCG/gpt-local-bridge/issues)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-14645b)](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.0)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1264a3)](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.0)
+[![MIT](https://img.shields.io/badge/license-MIT-486860)](LICENSE)
+
+**[下载 Windows x64 ZIP](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.0/gpt-local-bridge-1.0.0-win-x64-runtime.zip)** · [双版图文指南](免费版本地桥-新人图文接入说明.pdf) · [版本记录](CHANGELOG.md)
 
 ## 快速开始
 
-1. 下载本仓库 Releases 的 GPT 版 ZIP，完整解压，打开 BridgeClient.exe。
-2. 按提示补齐基础组件，启动本地桥。在工作台选 HTTPS 接入方式，复制完整 MCP 地址。
-3. 在 ChatGPT「插件」中有新建入口时添加自定义 MCP 服务器，选 OAuth。 授权时，在本地工作台找到 Owner 授权密码，复制到本桥授权页，由本人点批准。
-4. 回到新聊天，用 @ 选中刚创建的桥，请它读取默认工作区的 首测.txt。看到正文后，在工作台核对同一次成功调用。
+1. 下载本仓库的 Windows ZIP，完整解压，双击 BridgeClient.exe。首次按提示补齐基础组件，回到工作台点「启动本地桥」。
+2. 在工作台选临时或固定 HTTPS，点「应用接入方式」，再复制完整 MCP 地址。打开 [ChatGPT 插件页](https://chatgpt.com/plugins)，添加自定义 MCP 服务器，粘贴地址并选 OAuth。
+3. 在工作台找到「Owner 授权密码」，点「复制」。在浏览器出现本桥授权页时贴入密码，由本人点「批准连接」。
+4. 在网页新聊天里用 @ 选中刚接入的桥，发送下面这句。看到正文「本地桥云电脑测试通过」后，在工作台核对同一次成功调用。
 
-接入入口由网页账号、地区及工作区权限决定。网页模式需要 HTTPS；使用临时地址时，重启后请核对连接地址。
+> 请读取「首测.txt」，只返回正文。找不到就告诉我，不要创建文件。
 
-## 能做什么
+网页没有新建入口时，请核对平台的账号和工作区权限。使用临时 HTTPS 地址时，重启后请核对网页保存的连接地址。
 
-支持在授权工作区内读取、检索文本。文件写入、命令和后台任务可按需开启。可选 Windows 桌面组件。GPT 版支持预览工作区的 PNG/JPEG 图片。
+## 工作台与功能
 
-[使用条件与数据流向](使用条件与数据流向.md) · [更新、回退和报障](维护与报障.md) · [安全反馈](SECURITY.md)
-
-## 开发
-
-本机服务需要 Node.js 22.13 或更新版本。运行 npm ci，再运行 npm test。
-
-如需重建 Windows 工作台，请使用 Windows x64、Python 和 .NET Framework 的 C# 编译器。从[官方 WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3595.46)获取 1.0.3595.46。解包后，把 lib/net462 内的 Microsoft.Web.WebView2.Core.dll、Microsoft.Web.WebView2.WinForms.dll 和 runtimes/win-x64/native 内的 WebView2Loader.dll 复制到源码根目录，然后执行：
-
-```powershell
-python .\client\prepare-workbench.py .\Workbench.html .\src\console.html
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /t:winexe /platform:x64 /define:GPT_FREE /r:System.Web.Extensions.dll /r:System.Net.Http.dll /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll /resource:Workbench.html,Workbench.html /out:BridgeClient.exe client\DesktopWorkbench.cs client\DesktopSetup.cs client\RouteCheck.cs
+```mermaid
+flowchart LR
+    ai["ChatGPT 网页"] <-->|HTTPS / MCP| bridge["本机桥服务"]
+    desktop["Windows 工作台"] -->|管理权限与连接| bridge
+    bridge --> work["授权工作区"]
 ```
 
-首次运行需要 WebView2 Runtime。Windows 下载包的客户端尚未签名，下载后可能遇到 SmartScreen 提示。请先核对下载来源和 Release 中的 SHA-256。
+| 功能 | 能做什么 |
+| --- | --- |
+| 文件与检索 | 读取、列目录和搜索授权文件。需要修改时再开启写入。 |
+| 命令与后台任务 | 按需启用，可选 Python 和 Windows 桌面组件。 |
+| ChatGPT 版 | 预览工作区里的 PNG/JPEG 图片。 |
+| 本机管理 | 查看工具调用，按需收紧权限或紧急暂停。 |
 
-## 许可
+## 下载与源码
 
-[MIT](LICENSE)。第三方软件保留各自的许可与署名。
+日常使用下载 **[Windows 运行包](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.0/gpt-local-bridge-1.0.0-win-x64-runtime.zip)**。包内有工作台、运行文件、安装脚本、首测样例和许可证。GitHub 自动生成的 Source code 归档供开发者使用。
+
+[SHA-256 校验单](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.0/SHA256SUMS-runtime.txt) · [数据流向](使用条件与数据流向.md) · [更新、回退与报障](维护与报障.md)
+
+工作台需要 WebView2 Runtime。当前 EXE 未签名，Windows 可能提示未知发布者。下载后请核对来源和 SHA-256。
+
+## 参与项目
+
+- [报告问题或提建议](https://github.com/ForeverCG/gpt-local-bridge/issues/new/choose)
+- [从源码构建和测试](CONTRIBUTING.md)
+- [私下报告安全或隐私问题](SECURITY.md)
+
+本项目采用 [MIT 许可](LICENSE)。第三方组件保留各自的许可与署名。

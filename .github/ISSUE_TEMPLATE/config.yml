@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私下报告安全或隐私问题
+    url: https://github.com/ForeverCG/gpt-local-bridge/security/advisories/new
+    about: 涉及授权、权限、凭据和个人信息的问题

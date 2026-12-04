@@ -1,0 +1,21 @@
+name: 报告使用问题
+description: 报告 GPT Local Bridge 的安装、接入或运行问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: 请遮住授权密码、令牌、私人地址和工作区路径。安全或隐私问题请使用私密报告入口。
+  - type: input
+    id: version
+    attributes:
+      label: 本地桥版本与 Windows 版本
+      placeholder: 例如 1.0.0，Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 从哪一步开始出现问题
+      description: 写下步骤、预期结果和实际提示。可附脱敏诊断。
+    validations:
+      required: true

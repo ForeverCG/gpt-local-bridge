@@ -1,0 +1,11 @@
+name: 提出功能建议
+description: 建议改进 GPT Local Bridge
+title: "[建议] "
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: 你想解决什么问题？
+      description: 说明你在哪个场景遇到困难，希望怎样用本地桥完成。
+    validations:
+      required: true
