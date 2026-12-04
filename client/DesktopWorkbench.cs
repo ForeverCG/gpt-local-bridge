@@ -41,6 +41,7 @@ sealed partial class DesktopWorkbench : Form
         ClientSize = new Size(1240, 900);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.None;
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         string manifest = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "package.json");
         product = File.Exists(manifest)
             ? Convert.ToString(json.Deserialize<Dictionary<string, object>>(File.ReadAllText(manifest))["name"])
@@ -64,8 +65,13 @@ sealed partial class DesktopWorkbench : Form
             Text = IsFree ? (product == "gpt-local-bridge" ? "GPT Local Bridge" : "Gemini Local Bridge") : "Omni Local Bridge",
             Font = new Font("Segoe UI", 10),
             ForeColor = Color.FromArgb(30, 56, 50), Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(17, 0, 0, 0)
+            TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(43, 0, 0, 0)
         };
+        var mark = new PictureBox {
+            Image = Icon.ToBitmap(), SizeMode = PictureBoxSizeMode.Zoom,
+            Location = new Point(12, 9), Size = new Size(22, 22), Enabled = false
+        };
+        name.Controls.Add(mark);
         bar.Controls.Add(name);
         var buttons = new FlowLayoutPanel {
             Dock = DockStyle.Right, Width = 135, WrapContents = false,
@@ -276,7 +282,7 @@ static class BridgeProgram
         throw new IOException("请按 README 选择产品后重新编译。");
 #endif
 #if GPT_FREE || GEMINI_FREE
-        const string expectedVersion = "1.0.1";
+        const string expectedVersion = "1.0.2";
         string root = AppDomain.CurrentDomain.BaseDirectory;
         foreach (string item in new[] { "package.json", "package-lock.json", "WebView2Loader.dll",
                  "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll",

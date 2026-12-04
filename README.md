@@ -2,11 +2,11 @@
 
 **让 ChatGPT 网页端读取、搜索你指定的 Windows 项目文件。也可以预览项目里的 PNG 和 JPEG。** 用本地工作台管理权限和连接。MIT 开源，免费版无需激活码，首次使用保持默认只读即可。
 
-[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-14645b)](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.1)
+[![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-14645b)](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.2)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-1264a3)](https://github.com/ForeverCG/gpt-local-bridge/releases/latest)
 [![MIT](https://img.shields.io/badge/license-MIT-486860)](LICENSE)
 
-**[下载 Windows x64 运行包](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.1/gpt-local-bridge-1.0.1-win-x64-runtime.zip)** · [图文速查 PDF](免费版本地桥-新人图文接入说明.pdf) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 运行包](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.2/gpt-local-bridge-1.0.2-win-x64-runtime.zip)** · [图文速查 PDF](免费版本地桥-新人图文接入说明.pdf) · [版本记录](CHANGELOG.md)
 
 [工作原理与安全](#工作原理与安全) · [首次安装](#首次安装) · [创建连接和首测](#创建连接和首测) · [功能与用法](#功能与用法) · [排查问题](#排查问题) · [更新卸载与反馈](#更新卸载与反馈)
 
@@ -47,10 +47,10 @@ flowchart LR
 
 1. 从上方下载 **GPT Local Bridge Windows x64 运行包**。把 ZIP 完整解压到你账号可写的普通本机文件夹。
 2. 双击解压目录里的 **BridgeClient.exe**。工作台、脚本、运行文件和 DLL 需要一起留在目录里。
-3. 当前 EXE 未签名，Windows 可能提示未知发布者。先核对仓库来源和[官方 SHA-256 校验单](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.1/SHA256SUMS-runtime.txt)。在 ZIP 所在目录打开 PowerShell，运行下面这行，把输出中的 Hash 和校验单里对应文件的值对照。
+3. 当前 EXE 未签名，Windows 可能提示未知发布者。先核对仓库来源和[官方 SHA-256 校验单](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.2/SHA256SUMS-runtime.txt)。在 ZIP 所在目录打开 PowerShell，运行下面这行，把输出中的 Hash 和校验单里对应文件的值对照。
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 -LiteralPath './gpt-local-bridge-1.0.1-win-x64-runtime.zip'
+   Get-FileHash -Algorithm SHA256 -LiteralPath './gpt-local-bridge-1.0.2-win-x64-runtime.zip'
    ```
 
 ### 3. 首次检查与启动

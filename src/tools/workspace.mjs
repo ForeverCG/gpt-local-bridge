@@ -21,7 +21,7 @@ export function createWorkspaceTools({ getSettings, checkWorkspace, audit, custo
             type: 'text',
             text: JSON.stringify({
               name: 'gpt-local-bridge',
-              version: '1.0.1',
+              version: '1.0.2',
               permissionMode: s.permissionMode,
               approvalMode: s.approvalMode,
               emergencyPaused: s.emergencyPaused,

@@ -1,5 +1,9 @@
 # 版本记录
 
+## [1.0.2](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.2)
+
+- Windows 客户端采用工作台原有的双链环图标，显示在程序文件、窗口标题栏和任务栏。
+
 ## [1.0.1](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.1)
 
 - 工作台新增「验证网页调用」，按本次检查开始时间识别新的只读调用。服务状态暂时无法读取时会显示原因。
