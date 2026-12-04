@@ -1,14 +1,37 @@
-# GPT Local Bridge (Free Edition · Coming Soon)
+# GPT Local Bridge
 
-Open-source Windows local MCP bridge for **ChatGPT Web** (Custom MCP Connector).
+面向 **ChatGPT 网页端**的 Windows 本地 MCP 桥。它配有本机工作台，默认只读，免费使用无需激活码。
 
-> **状态预告**：当前正在进行发布前的最后阶段干净环境实测，完整源码与 Windows 发行压缩包（含 SHA-256 校验值）将在验收完成后于 **Releases** 正式放出，欢迎先点 **Star / Watch** 关注。
+[下载 Windows x64 预发布版](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.2.4-rc.5) · [快速开始 PDF](免费版本地桥-新人图文接入说明.pdf) · [反馈问题](https://github.com/ForeverCG/gpt-local-bridge/issues)
 
-## 核心特点
-- **标准直连、无中转**：基于 MCP 协议与 OAuth 2.1，你的电脑与官方网页直连，不经过任何第三方中转服务器。
-- **全透明、可控安全**：默认只读起步、目录围栏保护、绝不接触账号密码、支持实时操作审计与一键紧急暂停。
-- **核心能力**：20 项本地文件/检索/读写/UTF-8 命令与后台任务工具 + GPT 版独有的本地 PNG/JPEG 图片预览，另提供独立选装的 Windows 桌面控制组件。
-- **新手友好**：配备原生 Windows 图形客户端与离线图文接入说明。
+## 快速开始
 
-## License
-MIT
+1. 下载本仓库 Releases 的 GPT 版 ZIP，完整解压，打开 BridgeClient.exe。
+2. 按提示补齐基础组件，启动本地桥。在工作台选 HTTPS 接入方式，复制完整 MCP 地址。
+3. 在 ChatGPT「插件」中有新建入口时添加自定义 MCP 服务器，选 OAuth。 授权时，在本地工作台找到 Owner 授权密码，复制到本桥授权页，由本人点批准。
+4. 回到新聊天，用 @ 选中刚创建的桥，请它读取默认工作区的 首测.txt。看到正文后，在工作台核对同一次成功调用。
+
+接入入口由网页账号、地区及工作区权限决定。网页模式需要 HTTPS；使用临时地址时，重启后请核对连接地址。
+
+## 能做什么
+
+支持在授权工作区内读取、检索文本。文件写入、命令和后台任务可按需开启。可选 Windows 桌面组件。GPT 版支持预览工作区的 PNG/JPEG 图片。
+
+[使用条件与数据流向](使用条件与数据流向.md) · [更新、回退和报障](维护与报障.md) · [安全反馈](SECURITY.md)
+
+## 开发
+
+本机服务需要 Node.js 22.13 或更新版本。运行 npm ci，再运行 npm test。
+
+如需重建 Windows 工作台，请使用 Windows x64、Python 和 .NET Framework 的 C# 编译器。从[官方 WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3595.46)获取 1.0.3595.46。解包后，把 lib/net462 内的 Microsoft.Web.WebView2.Core.dll、Microsoft.Web.WebView2.WinForms.dll 和 runtimes/win-x64/native 内的 WebView2Loader.dll 复制到源码根目录，然后执行：
+
+```powershell
+python .\client\prepare-workbench.py .\Workbench.html .\src\console.html
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /t:winexe /platform:x64 /define:GPT_FREE /r:System.Web.Extensions.dll /r:System.Net.Http.dll /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll /resource:Workbench.html,Workbench.html /out:BridgeClient.exe client\DesktopWorkbench.cs client\DesktopSetup.cs client\RouteCheck.cs
+```
+
+首次运行需要 WebView2 Runtime。公开预发布包的客户端尚未签名，下载后可能遇到 SmartScreen 提示。请先核对下载来源和 Release 中的 SHA-256。
+
+## 许可
+
+[MIT](LICENSE)。第三方软件保留各自的许可与署名。

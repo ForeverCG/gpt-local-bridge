@@ -1,0 +1,20 @@
+{
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "4.6.7",
+    "express": "^5.1.0"
+  },
+  "version": "1.2.4-rc.5",
+  "name": "gpt-local-bridge",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/verify.mjs"
+  },
+  "type": "module",
+  "license": "MIT",
+  "main": "src/server.mjs",
+  "description": "Open-source local MCP bridge for ChatGPT Web with security console and UTF-8 command execution."
+}

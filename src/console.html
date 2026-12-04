@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="bridge-product" content="gpt-local-bridge" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GPT Local Bridge 安全控制工作台</title>
+  <style>
+:root{--ink:#162c2a;--muted:#536761;--line:#d7dfd9;--paper:#fffefa;--accent:#19675b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4ef;color:var(--ink);font:14px/1.6 Inter,"Microsoft YaHei UI",system-ui,sans-serif;padding:26px clamp(14px,3.6vw,60px) 60px}
+.wrap{max-width:1392px;margin:auto;display:flex;flex-direction:column;gap:18px}
+.brandbar,.top,.row,.actions,.title{display:flex;align-items:center}
+.brandbar{gap:12px;padding:0 3px 2px;font-size:19px;font-weight:680;letter-spacing:-.035em}
+.brandbar small{margin-left:auto;color:var(--muted);font-size:13px;letter-spacing:0;font-weight:500}
+.brandmark{position:relative;background:var(--accent);width:32px;height:32px;border-radius:10px}
+.brandmark:before,.brandmark:after{content:"";position:absolute;border:2px solid white;width:11px;height:7px;border-radius:5px;transform:rotate(-40deg)}
+.brandmark:before{left:5px;top:15px}.brandmark:after{left:13px;top:9px}
+.card{min-width:0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 3px 9px #19362a06}
+.top{justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wrap>.card.top{position:relative;overflow:hidden;isolation:isolate;padding:30px clamp(20px,3vw,42px);border:0;background:#163631;color:#fff;min-height:153px}
+.wrap>.card.top:after{content:"";position:absolute;inset:0 0 0 49%;z-index:-1;background:repeating-radial-gradient(ellipse at 90% 140%,transparent 0 19px,#71b3952e 20px 21px,transparent 22px 37px);pointer-events:none}
+.title,.actions{gap:10px;flex-wrap:wrap}h1{margin:0;font-size:clamp(27px,3vw,42px);line-height:1.25;letter-spacing:-.055em}
+h2{font-size:18px;line-height:1.4;letter-spacing:-.035em;margin:0 0 12px;color:var(--ink)}
+.sub{margin-top:9px;font-size:12px;color:#c5d9d0}.actions{gap:7px}
+.badge,.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.badge{color:#d8e8e2;background:#33594e}.badge.ok,.ok-badge{color:#b7f2d0}.badge.paused,.paused-badge{background:#653d35;color:#ffe4d9}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.grid,.prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.grid>.card:before{content:"";display:block;width:28px;height:4px;border-radius:3px;background:var(--accent);margin-bottom:14px}
+label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin:13px 0 5px}
+input,select,textarea{min-width:0;width:100%;border:1px solid #cdd8d1;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);background:#fafbf8}input[readonly]{background:#f2f5f0}.row{gap:6px}.row>div{min-width:0}textarea{min-height:65px;resize:vertical}
+button{font:600 13px/1.5 inherit;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #c8d5cd;border-radius:8px;background:#f4f7f2;color:var(--ink);padding:8px 12px;white-space:nowrap}
+button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #51a08a;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}.btn-blue,.btn-green{background:var(--accent);border-color:transparent;color:white}.btn-amber{color:#744516;background:#fff2db;border-color:#e8c899}.btn-red{color:#912e2c;background:#ffebe7;border-color:#eab7b1}.actions .btn-blue{background:#c2f3d3;color:#153f31}.btn-sm{font-size:12px;padding:6px 10px}
+.mono{font:12px/1.6 Consolas,monospace}.warn,.msg{display:none;border-radius:8px;padding:10px 12px;font-size:13px}.warn{margin-top:9px;background:#fff1d7;color:#744818}.msg.show{display:block}.msg.info{background:#ddf0e5;color:#214d3c}.msg.err,.pill-err{background:#ffebe8;color:#852c29}.pill-ok,.tag-ok{color:#216140}.tag-err{color:#92342a}
+.prompt-box{background:#f4f7f2;border:1px solid var(--line);border-radius:11px;padding:15px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:12px}.prompt-title{font-weight:650;color:var(--ink)}.prompt-body{font-size:13px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}.prompt-box button{background:white;color:var(--accent);border:1px solid #bdcfc3}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 7px;overflow-wrap:anywhere}th{background:#f2f5ef;color:#50645a}td[colspan]{text-align:center;color:var(--muted);padding:20px}
+.modal-mask{position:fixed;inset:0;z-index:99;background:#10241fc2;display:none;align-items:center;justify-content:center;padding:15px}.modal-mask.show{display:flex}.modal{max-width:470px;background:var(--paper);padding:25px;border-radius:14px}.modal h3{margin-top:0}.chk-row{display:flex;gap:9px}.chk-row input{width:auto}
+@media(max-width:970px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>.card:last-child{grid-column:1/-1}.wrap>.card.top{gap:18px}}
+@media(max-width:660px){body{padding:14px 12px 28px}.wrap{gap:12px}.grid,.prompt-grid{grid-template-columns:1fr}.brandbar{font-size:16px}.card{padding:17px}.wrap>.card.top{padding:21px}.actions{gap:5px}.actions button{padding:7px 9px}.title{gap:7px}.brandbar small{font-size:11px}.sub{overflow-wrap:anywhere}}
+
+.tri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.tri-box,.step-chip{background:#f2f6f1;border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:0}
+.tri-label,.tri-sub{color:var(--muted);font-size:12px}.tri-val{color:var(--ink);font-weight:650}.tri-sub,td{overflow-wrap:anywhere}
+.steps-bar,.cap-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.step-chip,.cap-tag{font-size:12px}.cap-tag{background:#e7f1e9;color:var(--accent);border-radius:16px;padding:4px 10px}.ed-badge{background:#31574e;color:#e2f4e7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span class="brandmark" aria-hidden="true"></span>GPT Local Bridge<small>免费版 · ChatGPT</small></div>
+  <div class="card top">
+    <div>
+      <div class="title">
+        <h1 id="pageTitle">GPT Local Bridge 安全控制工作台</h1>
+        <span id="editionBadge" class="badge ed-badge">Pro 版</span>
+        <span id="stateBadge" class="badge ok-badge"><span id="stateDot" class="dot ok"></span><span id="stateText">运行中</span></span>
+      </div>
+      <div id="metaLine" class="sub">仅本机 127.0.0.1 可访问 · 正在加载状态...</div>
+    </div>
+    <div class="actions">
+      <button id="pauseBtn" class="btn-red">一键紧急暂停</button>
+      <button id="refreshBtn">刷新状态</button>
+      <button id="restartBtn" class="btn-amber">重启服务</button>
+      <button id="saveBtn" class="btn-blue" disabled>保存设置</button>
+      <button id="shutdownBtn" type="button" class="btn-ghost" style="color:#ffd5cc;border-color:#8b5349">退出服务</button>
+    </div>
+  </div>
+
+  <div id="banner" class="msg"></div>
+
+  <!-- 三态真实状态栏（绝不虚报“两端已连接”） -->
+  <div class="card">
+    <h2>真实连接与运行状态（按实测区分三态）</h2>
+    <div class="tri-grid">
+      <div class="tri-box">
+        <div class="tri-label">① 本地桥服务</div>
+        <div id="stLocal" class="tri-val">检测中...</div>
+        <div id="stLocalSub" class="tri-sub">读取本机进程与端口</div>
+      </div>
+      <div class="tri-box">
+        <div class="tri-label">② 公网入口配置</div>
+        <div id="stPublic" class="tri-val">未配置</div>
+        <div id="stPublicSub" class="tri-sub">仅本机回环可用，需配 HTTPS 隧道</div>
+        <button id="stPublicRestartBtn" type="button" class="btn-green" style="display:none;margin-top:8px;padding:6px 10px;font-size:12px">立即重启生效</button>
+      </div>
+      <div class="tri-box">
+        <div class="tri-label">③ 网页 AI 调用状态</div>
+        <div id="stAi" class="tri-val">尚未收到网页 AI 调用</div>
+        <div id="stAiSub" class="tri-sub">以真实工具调用记录为准</div>
+      </div>
+    </div>
+    <div class="steps-bar">
+      <div class="step-chip">1. 确认当前版本与权限</div>
+      <div class="step-chip">2. 复制 MCP 接入地址与按需取密码</div>
+      <div class="step-chip">3. 在网页 AI 授权并发起首次调用</div>
+      <div class="step-chip">4. 回到下方审计表查看真实操作记录</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="connectHeading">连接网页 AI</h2>
+      <label>MCP 接入地址（填进对应网页端 AI 的 MCP / Connector）</label>
+      <div class="row">
+        <input id="mcpUrl" class="mono" readonly />
+        <button id="copyUrlBtn" class="btn-blue">复制</button>
+      </div>
+      <label>Owner 授权密码（在 OAuth 确认页输入，按需读取）</label>
+      <div class="row">
+        <input id="ownerToken" class="mono" type="password" readonly />
+        <button id="toggleTokenBtn">显示</button>
+        <button id="copyTokenBtn" class="btn-blue">复制</button>
+      </div>
+      <p id="runtimeProblem" role="status" class="warn" hidden></p>
+      <div class="row" style="margin-top:8px">
+        <button id="copyFirstPromptBtn" type="button" class="btn-ghost">复制首测指令</button>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:12px">使用 HTTPS 地址在网页 AI 中创建连接并由本人授权。回到聊天发送首测指令，再核对下方的调用结果。</div>
+      <label>当前版本支持的核心能力</label>
+      <div id="capList" class="cap-list"></div>
+      <label>桌面自动化（windows-mcp）状态</label>
+      <input id="desktopStatus" readonly />
+    </div>
+
+    <div class="card">
+      <h2>安全边界与权限控制</h2>
+      <label>权限模式</label>
+      <select id="permissionMode">
+        <option value="readonly">只读模式（最安全，仅读取、索引与查找）</option>
+        <option value="workspace">工作区模式（原生文件工具限授权目录）</option>
+        <option value="full">全盘模式（高风险，允许访问本机任意路径）</option>
+      </select>
+      <div id="fullWarn" class="warn" style="display:none">提示：全盘模式允许 AI 访问本机任意路径，建议随时留意工作台操作记录，必要时使用“一键紧急暂停”。</div>
+      <label>命令执行策略</label>
+      <select id="approvalMode">
+        <option value="auto">允许执行命令（按 Windows 用户权限运行）</option>
+        <option value="prompt">仅允许读写文件，禁止执行命令（不弹系统窗）</option>
+      </select>
+      <label>主工作区目录</label>
+      <div id="workspaceWarning" class="warn" role="status" hidden></div>
+      <div class="row"><input id="workspace" class="mono" /><button type="button" data-folder="workspace">选择文件夹</button></div>
+      <label>额外允许目录（每行一个绝对路径）</label>
+      <textarea id="extraDirectories" class="mono" placeholder="例如：E:\Projects\my-app"></textarea>
+      <button type="button" data-folder="extraDirectories">添加文件夹</button>
+    </div>
+
+    <div class="card">
+      <h2>公网入口与高级参数</h2>
+      <label>公网 Origin（配置好 Tailscale Funnel 或 Cloudflare Tunnel 后填写）</label>
+      <input id="publicOrigin" class="mono" placeholder="https://your-machine.tailnet.ts.net" />
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:600">高级参数（路径前缀 / 超时 / Token 天数，默认无需修改）</summary>
+        <label>挂载路径前缀（可选，例如 /omni）</label>
+        <input id="pathPrefix" class="mono" placeholder="留空表示根路径 /mcp" />
+        <div class="row">
+          <div style="flex:1">
+            <label>命令超时（秒）</label>
+            <input id="commandTimeoutSec" type="number" min="5" max="600" />
+          </div>
+          <div style="flex:1">
+            <label>Token 有效期（天）</label>
+            <input id="accessTokenDays" type="number" min="1" max="30" />
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 仅 Pro 版展示：双端交接 Prompt 模板 -->
+  <div id="proPromptsCard" class="card" style="display:none">
+    <h2>双端交接 Prompt 模板（Pro 专属 · 点击复制发给 ChatGPT / Gemini）</h2>
+    <div class="prompt-grid">
+      <div class="prompt-box">
+        <div>
+          <div class="prompt-title">1. 双 AI 接力（Gemini 调研留断点 → ChatGPT 接手）</div>
+          <div class="prompt-body" id="tpl1">先用 list_files 和 search_files 摸清工作区结构，把结论和下一步计划通过 project_checkpoint 保存到本地共享断点，方便切到另一个 AI 接力。</div>
+        </div>
+        <button class="btn-blue btn-sm" onclick="copyTpl('tpl1')">复制指令</button>
+      </div>
+      <div class="prompt-box">
+        <div>
+          <div class="prompt-title">2. 恢复跨端共享进度</div>
+          <div class="prompt-body" id="tpl2">先调用 memory_list 和 memory_search 读取我本地保存的项目断点与记忆，用 2 句话向我复述当前进度后再继续执行。</div>
+        </div>
+        <button class="btn-blue btn-sm" onclick="copyTpl('tpl2')">复制指令</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 仅 Pro 版展示：文件编辑历史恢复（写清恢复范围） -->
+  <div id="proSnapshotsCard" class="card" style="display:none">
+    <div class="top" style="margin-bottom:8px">
+      <h2 style="margin:0">文件编辑历史与快照恢复（Pro 专属）</h2>
+      <button id="refreshSnapBtn" class="btn-sm">刷新快照</button>
+    </div>
+    <div class="warn" style="display:block;margin-bottom:10px">
+      恢复范围说明：仅支持恢复通过 <code>write_file</code> 或 <code>edit_file</code> 修改前的文本文件快照，<strong>不能撤销终端命令（run_command）或外部软件产生的修改</strong>。
+    </div>
+    <table>
+      <thead><tr><th>时间</th><th>工具</th><th>原文件路径</th><th>大小</th><th>操作</th></tr></thead>
+      <tbody id="snapBody"><tr><td colspan="5">暂无文件编辑快照</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- 仅 Pro 版展示：跨 AI 共享记忆 -->
+  <div id="proMemoryCard" class="card" style="display:none">
+    <div class="top" style="margin-bottom:8px">
+      <h2 style="margin:0">跨 AI 共享记忆与项目断点（ChatGPT / Gemini 互通）</h2>
+      <button id="refreshMemBtn" class="btn-sm">刷新记忆</button>
+    </div>
+    <table>
+      <thead><tr><th>类型 / Key</th><th>项目</th><th>内容摘要</th><th>更新时间</th></tr></thead>
+      <tbody id="memBody"><tr><td colspan="4">暂无共享记忆</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- 全版本共用：真实操作审计日志 -->
+  <div class="card">
+    <div class="top" style="margin-bottom:8px">
+      <h2 style="margin:0">真实操作记录（最近 30 条 · 每 5 秒自动刷新）</h2>
+      <button id="refreshAuditBtn" class="btn-sm">刷新记录</button>
+    </div>
+    <table>
+      <thead><tr><th>时间</th><th>工具</th><th>结果</th><th>耗时</th><th>摘要 / 原因</th></tr></thead>
+      <tbody id="auditBody"><tr><td colspan="5">暂无操作记录</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="riskModal" class="modal-mask">
+  <div class="modal">
+    <h3>高风险权限变更确认</h3>
+    <p>你即将开启全盘模式或全自动免弹窗。开启后，已连接的网页 AI 将能直接操作更多本地资源。</p>
+    <label class="chk-row">
+      <input id="riskConfirmChk" type="checkbox" />
+      <span>我已了解风险，并会在不需要时通过“一键紧急暂停”或切回工作区模式收紧权限。</span>
+    </label>
+    <div class="actions" style="justify-content:flex-end">
+      <button id="riskCancelBtn">取消</button>
+      <button id="riskProceedBtn" class="btn-amber">确认并保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EDITION = 'gpt-free'; // 'omni-pro' | 'gpt-free' | 'gemini-free'
+const EDITION_META = {
+  'omni-pro': {
+    title: 'Omni Local Bridge 安全控制工作台',
+    badge: 'Pro 二合一全自动版',
+    connectHeading: '一键接入（ChatGPT + Gemini 共用）',
+    caps: ['文件索引与查找', '批量分页读取', '图片预览', '中文 UTF-8 命令', '双端交接与共享记忆', '文件编辑历史恢复'],
+  },
+  'gpt-free': {
+    title: 'GPT Local Bridge 安全控制工作台',
+    badge: 'ChatGPT 开源免费版',
+    connectHeading: '接入 ChatGPT 网页端',
+    caps: ['文件索引与查找', '批量分页读取', '图片预览', '中文 UTF-8 命令'],
+  },
+  'gemini-free': {
+    title: 'Gemini Local Bridge 安全控制工作台',
+    badge: 'Gemini 开源免费版',
+    connectHeading: '接入 Gemini 网页端',
+    caps: ['文件索引与查找', '批量分页读取', '中文 UTF-8 命令'],
+  },
+};
+
+const $ = id => document.getElementById(id);
+const session = '__CONSOLE_SESSION__';
+let currentPaused = false;
+let pendingSavePayload = null;
+let cachedOwnerToken = '';
+
+const meta = EDITION_META[EDITION] || EDITION_META['omni-pro'];
+const isPro = EDITION === 'omni-pro';
+$('pageTitle').textContent = meta.title;
+document.title = meta.title;
+$('editionBadge').textContent = meta.badge;
+$('connectHeading').textContent = meta.connectHeading;
+$('capList').innerHTML = meta.caps.map(c => `<span class="cap-tag">${c}</span>`).join('');
+if (isPro) {
+  $('proPromptsCard').style.display = 'block';
+  $('proSnapshotsCard').style.display = 'block';
+  $('proMemoryCard').style.display = 'block';
+}
+
+function apiFetch(url, options = {}) {
+  return fetch(url, {
+    ...options,
+    headers: { ...(options.headers || {}), 'X-Console-Session': session },
+  });
+}
+
+const folderButtons = [...document.querySelectorAll('[data-folder]')];
+for (const button of folderButtons) {
+  button.addEventListener('click', async () => {
+    folderButtons.forEach(b => { b.disabled = true; });
+    try {
+      const response = await apiFetch('/api/select-folder', { method: 'POST' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || '无法选择文件夹');
+      if (!data.path) return;
+      const field = $(button.dataset.folder);
+      if (field.id === 'workspace') field.value = data.path;
+      else {
+        const entries = field.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const key = s => s.replace(/\//g, '\\').replace(/\\+$/, '').toLowerCase();
+        if (entries.some(s => key(s) === key(data.path))) return showMsg('该文件夹已在列表中。');
+        entries.push(data.path);
+        field.value = entries.join('\n');
+      }
+      showMsg('已选好文件夹。点击“保存设置”后生效。');
+    } catch (error) { showMsg(error.message, true); }
+    finally { folderButtons.forEach(b => { b.disabled = false; }); }
+  });
+}
+
+function showMsg(text, isErr = false) {
+  const b = $('banner');
+  b.textContent = text;
+  b.className = 'msg show ' + (isErr ? 'err' : 'info');
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function updateFullWarn() {
+  $('fullWarn').style.display = $('permissionMode').value === 'full' ? 'block' : 'none';
+}
+$('permissionMode').addEventListener('change', updateFullWarn);
+
+window.copyTpl = async id => {
+  await navigator.clipboard.writeText($(id).textContent);
+  showMsg('已复制双端交接指令模板。');
+};
+
+let settingsReady = false;
+
+function renderServiceUnavailable() {
+  if (!settingsReady) return;
+  $('stateText').textContent = '本机服务未连接';
+  $('stateBadge').className = 'badge paused-badge';
+  $('stateDot').className = 'dot paused';
+  $('stLocal').textContent = '本机服务未连接';
+  $('stLocalSub').textContent = '请启动本地桥，或在「安装与配置」运行体检。';
+  $('saveBtn').disabled = true;
+  $('copyUrlBtn').disabled = true;
+}
+
+function renderConnectionState(data) {
+  const issues = data.runtimeProblems || {};
+  const messages = [issues.project, issues.oauth].filter(Boolean);
+  $('runtimeProblem').hidden = !messages.length;
+  $('runtimeProblem').textContent = messages.join(' ');
+  $('copyUrlBtn').disabled = !data.mcpUrl?.startsWith('https://') || !!issues.tunnel;
+  const retry = $('stPublicRestartBtn');
+  retry.style.display = 'none';
+  retry.textContent = '立即重启生效';
+  if (issues.tunnel) {
+    $('stPublic').textContent = '临时 HTTPS 暂不可用';
+    $('stPublicSub').textContent = issues.tunnel;
+    retry.textContent = '重试临时通道';
+    retry.style.display = 'inline-block';
+  } else if (data.restartRequired) {
+    $('stPublic').textContent = '接入设置已修改';
+    $('stPublicSub').textContent = '重启服务后使用新的接入设置。';
+    retry.style.display = 'inline-block';
+  } else if (data.temporaryOrigin) {
+    $('stPublic').textContent = '临时 HTTPS 已取得';
+    $('stPublicSub').textContent = data.temporaryOrigin + '（重启后可能换址）';
+  } else if (data.settings.publicOrigin) {
+    $('stPublic').textContent = '已配置固定 HTTPS';
+    $('stPublicSub').textContent = data.settings.publicOrigin + '（接入后请在网页首测）';
+  } else {
+    $('stPublic').textContent = '仅本机测试';
+    $('stPublicSub').textContent = '网页 AI 需要 HTTPS。请在下方设置接入方式。';
+  }
+}
+
+function renderWorkspaceState(data) {
+  renderConnectionState(data);
+  $('saveBtn').disabled = false;
+  const s = data.settings;
+  const workspaceWarning = data.workspaceProblem?.message || "";
+  currentPaused = Boolean(s.emergencyPaused);
+
+  $('stateText').textContent = currentPaused ? '已紧急暂停' : workspaceWarning ? '工作区待处理' : '运行中';
+  $('stateBadge').className = 'badge ' + (currentPaused || workspaceWarning ? 'paused-badge' : 'ok-badge');
+  $('stateDot').className = 'dot ' + (currentPaused || workspaceWarning ? 'paused' : 'ok');
+  $('pauseBtn').textContent = currentPaused ? '恢复运行' : '一键紧急暂停';
+  $('pauseBtn').className = currentPaused ? 'btn-green' : 'btn-red';
+
+  $('stLocal').textContent = currentPaused ? '本地桥已暂停（拦截中）' : `本地桥已启动（端口 ${data.bridgePort}）`;
+  $('workspaceWarning').hidden = !workspaceWarning;
+  $('workspaceWarning').textContent = workspaceWarning;
+  $('stLocalSub').textContent = workspaceWarning || `当前权限：${s.permissionMode} · 命令：${s.approvalMode === 'auto' ? '允许执行' : '已禁止'}`;
+}
+
+let workspaceStatusPending = false;
+async function pollWorkspaceState() {
+  if (document.hidden || workspaceStatusPending) return;
+  workspaceStatusPending = true;
+  try {
+    const response = await apiFetch('/api/status');
+    const data = await response.json();
+    if (!data.ok) renderServiceUnavailable();
+    else if (settingsReady) renderWorkspaceState(data);
+    else applyLoadedStatus(data);
+  } catch {
+    renderServiceUnavailable();
+  } finally {
+    workspaceStatusPending = false;
+  }
+}
+
+function applyLoadedStatus(data) {
+  const s = data.settings;
+  $('metaLine').textContent = `PID ${data.pid} · 桥端口 ${data.bridgePort} · 工作台 127.0.0.1:${data.consolePort} · 已运行 ${data.uptimeSec}s`;
+
+
+  $('mcpUrl').value = data.mcpUrl;
+  if (!cachedOwnerToken) $('ownerToken').value = '••••••••••••••••••••••••••••••••';
+  $('desktopStatus').value = data.desktop.available ? `已启用 (${data.desktop.toolCount} 个桌面工具)` : `未启用 (${data.desktop.reason})`;
+  $('permissionMode').value = s.permissionMode;
+  $('approvalMode').value = s.approvalMode;
+  $('workspace').value = s.workspace;
+  $('extraDirectories').value = (s.extraDirectories || []).join('\n');
+  $('publicOrigin').value = s.publicOrigin || '';
+  $('pathPrefix').value = s.pathPrefix || '';
+  $('commandTimeoutSec').value = s.commandTimeoutSec;
+  $('accessTokenDays').value = s.accessTokenDays;
+  updateFullWarn();
+  settingsReady = true;
+  renderWorkspaceState(data);
+}
+
+async function loadStatus() {
+  try {
+    const res = await apiFetch('/api/status');
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || '读取失败');
+    applyLoadedStatus(data);
+  } catch (err) {
+    renderServiceUnavailable();
+    showMsg('读取状态失败：' + err.message, true);
+  }
+}
+
+async function loadAudit() {
+  const res = await apiFetch('/api/audit?limit=30');
+  const data = await res.json();
+  const entries = data.entries || [];
+  const aiCalls = entries.filter(e => !String(e.tool || '').startsWith('console.'));
+  if (aiCalls.length > 0) {
+    const latest = aiCalls[0];
+    $('stAi').textContent = `已收到网页 AI 调用（${latest.tool}）`;
+    $('stAiSub').textContent = `最近调用：${latest.at.slice(11, 19)} · 结果：${latest.outcome}`;
+  } else {
+    $('stAi').textContent = '尚未收到网页 AI 调用';
+    $('stAiSub').textContent = '本地桥启动不代表已连接，请在网页 AI 发起首次调用';
+  }
+
+  const body = $('auditBody');
+  if (!entries.length) {
+    body.innerHTML = '<tr><td colspan="5">暂无操作记录</td></tr>';
+    return;
+  }
+  body.innerHTML = entries.map(e => `<tr>
+    <td class="mono">${esc(e.at.slice(11, 19))}</td>
+    <td class="mono">${esc(e.tool)}</td>
+    <td><span class="pill ${e.ok ? 'pill-ok' : 'pill-err'}">${esc(e.outcome)}</span></td>
+    <td class="mono">${e.durationMs}ms</td>
+    <td class="mono">${esc(e.reason || e.summary || '')}</td>
+  </tr>`).join('');
+}
+
+async function loadSnapshots() {
+  if (!isPro) return;
+  const res = await apiFetch('/api/snapshots?limit=20');
+  const data = await res.json();
+  const body = $('snapBody');
+  if (!data.snapshots?.length) {
+    body.innerHTML = '<tr><td colspan="5">暂无文件编辑快照（仅记录 write_file / edit_file 修改前的文本备份）</td></tr>';
+    return;
+  }
+  body.innerHTML = data.snapshots.map(s => `<tr>
+    <td class="mono">${esc(s.at.slice(11, 19))}</td>
+    <td class="mono">${esc(s.tool)}</td>
+    <td class="mono">${esc(s.targetPath || '')}</td>
+    <td class="mono">${s.bytes} B</td>
+    <td><button class="btn-amber btn-sm" onclick="rollbackSnap('${esc(s.id)}')">恢复此文件编辑前版本</button></td>
+  </tr>`).join('');
+}
+
+window.rollbackSnap = async id => {
+  const res = await apiFetch('/api/rollback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+  const data = await res.json();
+  if (!data.ok) return showMsg('恢复失败：' + data.error, true);
+  showMsg('已恢复该文本文件编辑前快照：' + data.restored.targetPath);
+  await loadAudit();
+};
+
+async function loadMemory() {
+  if (!isPro) return;
+  const res = await apiFetch('/api/memory?limit=20');
+  const data = await res.json();
+  const rows = [
+    ...(data.checkpoints || []).map(c => `<tr><td class="mono">[断点] ${esc(c.project)}</td><td>${esc(c.project)}</td><td>${esc((c.goal || '').slice(0, 120))}</td><td class="mono">${esc((c.updatedAt || '').slice(0, 19))}</td></tr>`),
+    ...(data.items || []).map(i => `<tr><td class="mono">${esc(i.key)}</td><td>${esc(i.project)}</td><td>${esc((i.content || '').slice(0, 120))}</td><td class="mono">${esc((i.updatedAt || '').slice(0, 19))}</td></tr>`),
+  ];
+  $('memBody').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="4">暂无共享记忆</td></tr>';
+}
+
+async function commitSave(payload) {
+  const res = await apiFetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const data = await res.json();
+  if (!data.ok) return showMsg('保存失败：' + data.error, true);
+  showMsg('设置已保存！修改公网 Origin 或 Token 天数后请点击“重启服务”使其生效。');
+  await loadStatus();
+}
+
+$('pauseBtn').addEventListener('click', async () => {
+  const res = await apiFetch('/api/pause', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paused: !currentPaused }) });
+  const data = await res.json();
+  showMsg(data.emergencyPaused ? '已开启紧急暂停：所有本地工具调用已被拦截！' : '已恢复本地桥运行。');
+  await Promise.all([loadStatus(), loadAudit()]);
+});
+
+$('saveBtn').addEventListener('click', async () => {
+  const payload = {
+    permissionMode: $('permissionMode').value,
+    approvalMode: $('approvalMode').value,
+    workspace: $('workspace').value.trim(),
+    extraDirectories: $('extraDirectories').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+    publicOrigin: $('publicOrigin').value.trim(),
+    pathPrefix: $('pathPrefix').value.trim(),
+    commandTimeoutSec: Number($('commandTimeoutSec').value),
+    accessTokenDays: Number($('accessTokenDays').value),
+    refreshTokenDays: Number($('accessTokenDays').value),
+  };
+  if (payload.permissionMode === 'full') {
+    pendingSavePayload = payload;
+    $('riskConfirmChk').checked = false;
+    $('riskModal').classList.add('show');
+    return;
+  }
+  await commitSave(payload);
+});
+
+$('riskCancelBtn').addEventListener('click', () => { pendingSavePayload = null; $('riskModal').classList.remove('show'); });
+$('riskProceedBtn').addEventListener('click', async () => {
+  if (!$('riskConfirmChk').checked) return showMsg('请先勾选风险确认框再保存。', true);
+  const payload = pendingSavePayload;
+  pendingSavePayload = null;
+  $('riskModal').classList.remove('show');
+  if (payload) await commitSave(payload);
+});
+
+$('restartBtn').addEventListener('click', async () => {
+  showMsg('正在重启服务，请稍候...');
+  try { await apiFetch('/api/restart', { method: 'POST' }); } catch {}
+  for (let i = 0; i < 30; i++) {
+    await new Promise(r => setTimeout(r, 700));
+    try {
+      const r = await fetch('/');
+      if (r.ok) { showMsg('服务重启成功，正在刷新页面...'); location.reload(); return; }
+    } catch {}
+  }
+  showMsg('等待重启超时，请检查守护进程或手动启动。', true);
+});
+
+async function fetchOwnerToken() {
+  if (cachedOwnerToken) return cachedOwnerToken;
+  const res = await apiFetch('/api/owner', { method: 'POST' });
+  const data = await res.json();
+  if (data.token) { cachedOwnerToken = data.token; $('ownerToken').value = data.token; }
+  return cachedOwnerToken;
+}
+
+$('toggleTokenBtn').addEventListener('click', async () => {
+  const el = $('ownerToken');
+  if (el.type === 'password') {
+    await fetchOwnerToken();
+    el.type = 'text';
+    $('toggleTokenBtn').textContent = '隐藏';
+  } else {
+    el.type = 'password';
+    $('toggleTokenBtn').textContent = '显示';
+  }
+});
+$('copyUrlBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('mcpUrl').value);
+    showMsg('已复制 MCP 接入地址');
+  } catch {
+    $('mcpUrl').select();
+    showMsg('无法写入剪贴板。地址已选中，可手动复制。', true);
+  }
+});
+$('copyTokenBtn').addEventListener('click', async () => { const tok = await fetchOwnerToken(); await navigator.clipboard.writeText(tok); showMsg('已复制 Owner 授权密码'); });
+$('copyFirstPromptBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText('请用当前选中的本地桥读取工作区里的「首测.txt」，只返回文件正文。若找不到文件，请告诉我，不要创建文件。');
+  showMsg('已复制首测指令，粘贴给网页 AI 即可验证连通');
+});
+$('stPublicRestartBtn').addEventListener('click', () => $('restartBtn').click());
+$('shutdownBtn').addEventListener('click', async () => {
+  if (!confirm('确认完全退出本地桥服务？退出后需重新启动才能继续使用。')) return;
+  try {
+    const data = await apiFetch('/api/shutdown', { method: 'POST' }).then(r => r.json());
+    if (!data.ok) throw new Error(data.error || '无法停止服务');
+    showMsg('已发出停止服务请求。可等工作台显示未连接，或关闭此窗口。');
+  } catch (error) {
+    showMsg(error.message, true);
+  }
+});
+$('refreshBtn').addEventListener('click', () => Promise.all([loadStatus(), loadAudit(), loadSnapshots(), loadMemory()]));
+$('refreshAuditBtn').addEventListener('click', loadAudit);
+if (isPro) {
+  $('refreshSnapBtn').addEventListener('click', loadSnapshots);
+  $('refreshMemBtn').addEventListener('click', loadMemory);
+}
+
+Promise.all([loadStatus(), loadAudit(), loadSnapshots(), loadMemory()]);
+setInterval(() => { loadAudit(); pollWorkspaceState(); }, 5000);
+</script>
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+  body { margin: 0; }
+  img { display: block; width: auto; max-width: 100%; max-height: 520px; margin: 0 auto; object-fit: contain; }
+  [hidden] { display: none; }
+  p { margin: .75rem; }
+</style>
+<img hidden alt="本地工作区图片预览" id="preview">
+<p id="status" role="status">等待图片</p>
+<script>
+  const preview = document.getElementById('preview');
+  const status = document.getElementById('status');
+  let supportsModelImage = false;
+  let visibleImage, sentImage;
+  function resize() {
+    send({ method: 'ui/notifications/size-changed', params: { height: Math.ceil(document.body.getBoundingClientRect().height) } });
+  }
+  function updateModelContext() {
+    if (!supportsModelImage || !visibleImage || visibleImage.data === sentImage) return;
+    sentImage = visibleImage.data;
+    send({ id: 2, method: 'ui/update-model-context', params: { content: [{ type: 'image', ...visibleImage }] } });
+  }
+  function render(result) {
+    const image = result?._meta?.bridgeImage ?? result?.content?.find(item => item.type === 'image');
+    if (!image || !['image/png', 'image/jpeg', 'image/webp'].includes(image.mimeType)
+      || typeof image.data !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(image.data)) return;
+    preview.src = `data:${image.mimeType};base64,${image.data}`;
+    preview.hidden = false;
+    status.hidden = true;
+    visibleImage = { mimeType: image.mimeType, data: image.data };
+    requestAnimationFrame(resize);
+    updateModelContext();
+  }
+  function send(message) { parent.postMessage({ jsonrpc: '2.0', ...message }, '*'); }
+  addEventListener('message', ({ source, data }) => {
+    if (source !== parent || data?.jsonrpc !== '2.0') return;
+    if (data.id === 1 && data.result) {
+      supportsModelImage = Boolean(data.result.hostCapabilities?.updateModelContext?.image);
+      send({ method: 'ui/notifications/initialized' });
+      resize();
+      updateModelContext();
+    }
+    if (data.method === 'ui/notifications/tool-result') render(data.params);
+  });
+  addEventListener('openai:set_globals', () => render({ _meta: window.openai?.toolResponseMetadata }));
+  preview.addEventListener('load', resize);
+  render({ _meta: window.openai?.toolResponseMetadata });
+  send({ id: 1, method: 'ui/initialize', params: {
+    appInfo: { name: 'Bridge image preview', version: '3.0.0' }, appCapabilities: {}, protocolVersion: '2026-01-26',
+  }});
+</script>
+</html>

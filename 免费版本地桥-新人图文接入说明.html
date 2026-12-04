@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地桥快速开始</title>
+<style>
+@page{size:A4;margin:17mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f2;color:#172e2c;font:15px/1.6 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:760px;margin:18px auto;padding:35px 41px;background:white}
+h1{margin:6px 0 8px;font-size:33px;line-height:1.23}
+h2{font-size:17px;margin:0 0 5px}
+p{margin:0}
+.meta{font-weight:700;color:#176453}
+.lead{margin:0 0 18px}
+.step{border-top:1px solid #cfe0d8;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:13px 0;break-inside:avoid}
+.number{width:27px;height:27px;border-radius:7px;background:#176453;color:white;text-align:center;line-height:27px;font-weight:700}
+.route{display:grid;grid-template-columns:70px 1fr;gap:5px 8px;margin-top:6px}
+.route strong{color:#176453}
+.prompt{margin:5px 0 6px;padding:7px 10px;background:#edf5f1;border-radius:4px}
+.help{padding-top:10px;border-top:1px solid #cfe0d8}
+a{color:#176453}
+@media print{body{background:#fff}main{margin:0;padding:0}}
+</style>
+<main>
+<p class="meta">GPT / Gemini 免费版 · Windows x64 · 1.2.4-rc.5</p>
+<h1>本地桥快速开始</h1>
+<p class="lead">免费版无需激活码。选对应版本，保留默认只读就能做首测。</p>
+<div class="step"><span class="number">1</span><div><h2>安装并启动</h2><p>完整解压 ZIP，打开 <strong>BridgeClient.exe</strong>。首次按提示补齐基础组件，回到工作台点「启动本地桥」。</p></div></div>
+<div class="step"><span class="number">2</span><div><h2>复制接入地址</h2><p>在工作台选择临时或固定 HTTPS，点「应用接入方式」。待服务启动，复制完整 MCP 地址。</p></div></div>
+<div class="step" id="gpt"><span class="number">3</span><div><h2>在网页创建连接并授权</h2>
+<div class="route"><strong>ChatGPT</strong><span>打开<a href="https://chatgpt.com/plugins">「插件」</a>，页面有「＋」时添加自定义 MCP 服务器，填 GPT 版地址并选 OAuth。</span>
+<strong id="gemini">Gemini</strong><span>打开<a href="https://gemini.google.com/apps">「连接器」</a>，点「＋ 自訂」，填 Gemini 版地址。繁中菜单也可从「顯示更多 → 自訂 → 連接器」进入。</span></div>
+<p style="margin-top:7px">出现本地桥的授权页时，回到工作台，在「Owner 授权密码」旁点「复制」。只把密码贴到本桥的授权页，由本人点「批准连接」。</p></div></div>
+<div class="step"><span class="number">4</span><div><h2>读一个文件确认</h2><p>开新聊天，用 <strong>@</strong> 选中刚建的桥，发送：</p>
+<p class="prompt">请读取「首测.txt」，只返回正文。找不到就告诉我，不要创建文件。</p>
+<p>默认样例的正文是「本地桥云电脑测试通过」。看到正文后，回工作台核对同一次成功调用。</p></div></div>
+<p class="help">网页没有新建入口时，先确认<a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a>或<a href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini</a>的账号权限。临时 HTTPS 变更后，核对网页保存的连接地址。</p>
+</main>
+</html>
