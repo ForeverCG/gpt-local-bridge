@@ -229,7 +229,7 @@ $('desktopDiagnostic').onclick = async () => {
   const status = await apiFetch('/api/status').then(r => r.json()).catch(() => ({}));
   const issues = status.runtimeProblems || {};
   const safe = [
-    (info.product || '本地桥') + ' 1.0.0',
+    (info.product || '本地桥') + ' 1.0.1',
     '配置：' + (info.settingsDamaged ? '损坏或不可读' : info.configured ? '已安装' : '未安装'),
     '服务：' + (status.ok ? '本机可用' : '本机不可达'),
     '工作区：' + (status.workspaceProblem ? '不可用' : status.ok ? '可访问' : '待检查'),

@@ -276,7 +276,7 @@ static class BridgeProgram
         throw new IOException("请按 README 选择产品后重新编译。");
 #endif
 #if GPT_FREE || GEMINI_FREE
-        const string expectedVersion = "1.0.0";
+        const string expectedVersion = "1.0.1";
         string root = AppDomain.CurrentDomain.BaseDirectory;
         foreach (string item in new[] { "package.json", "package-lock.json", "WebView2Loader.dll",
                  "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll",

@@ -88,6 +88,8 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;v
         <div class="tri-label">③ 网页 AI 调用状态</div>
         <div id="stAi" class="tri-val">尚未收到网页 AI 调用</div>
         <div id="stAiSub" class="tri-sub">以真实工具调用记录为准</div>
+        <button id="checkWebCall" type="button" class="btn-ghost">验证网页调用</button>
+        <p id="webCallResult" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="steps-bar">
@@ -448,15 +450,45 @@ async function loadStatus() {
   }
 }
 
+let webCallCheckSince = null;
+$('checkWebCall').addEventListener('click', () => {
+  webCallCheckSince = Date.now();
+  $('webCallResult').textContent = '请在网页聊天输入 @ 选中此桥，再发送「只调用 local_status，告诉我是否成功」。正在等待新调用。';
+  void loadAudit();
+});
+
+function updateWebCallCheck(entries) {
+  if (webCallCheckSince === null) return;
+  const call = entries.find(e => e.tool === 'local_status' && Date.parse(e.at) >= webCallCheckSince);
+  if (call) {
+    $('webCallResult').textContent = call.ok ? '此桥已收到新的 local_status 并执行成功。请在聊天里核对返回结果。'
+      : '调用已到达此桥，但执行失败。请查看下方同一时间的操作记录。';
+    webCallCheckSince = null;
+  } else if (Date.now() - webCallCheckSince >= 20000) {
+    $('webCallResult').textContent = '暂未收到新的 local_status。核对公网入口和网页连接地址，再在新聊天用 @ 选中此桥重试。工作台继续等待。';
+  }
+}
+
 async function loadAudit() {
-  const res = await apiFetch('/api/audit?limit=30');
-  const data = await res.json();
+  let data;
+  try {
+    const res = await apiFetch('/api/audit?limit=30');
+    data = await res.json();
+    if (!res.ok || !Array.isArray(data.entries)) throw new Error();
+  } catch {
+    $('stAi').textContent = '暂时无法读取本机调用记录';
+    $('stAiSub').textContent = '请检查本机服务是否启动，再刷新工作台。';
+    if (webCallCheckSince !== null) $('webCallResult').textContent = '等待本机服务恢复，之后请在网页重新发起调用。';
+    return;
+  }
+
   const entries = data.entries || [];
+  updateWebCallCheck(entries);
   const aiCalls = entries.filter(e => !String(e.tool || '').startsWith('console.'));
   if (aiCalls.length > 0) {
     const latest = aiCalls[0];
-    $('stAi').textContent = `已收到网页 AI 调用（${latest.tool}）`;
-    $('stAiSub').textContent = `最近调用：${latest.at.slice(11, 19)} · 结果：${latest.outcome}`;
+    $('stAi').textContent = `最近一次网页调用（${latest.tool}）`;
+    $('stAiSub').textContent = `最近调用：${new Date(latest.at).toLocaleString()} · 结果：${latest.outcome}`;
   } else {
     $('stAi').textContent = '尚未收到网页 AI 调用';
     $('stAiSub').textContent = '本地桥启动不代表已连接，请在网页 AI 发起首次调用';
@@ -468,7 +500,7 @@ async function loadAudit() {
     return;
   }
   body.innerHTML = entries.map(e => `<tr>
-    <td class="mono">${esc(e.at.slice(11, 19))}</td>
+    <td class="mono">${esc(new Date(e.at).toLocaleString())}</td>
     <td class="mono">${esc(e.tool)}</td>
     <td><span class="pill ${e.ok ? 'pill-ok' : 'pill-err'}">${esc(e.outcome)}</span></td>
     <td class="mono">${e.durationMs}ms</td>

@@ -194,7 +194,7 @@ export async function startOmniBridge(options = {}) {
   });
 
   app.get('/health', (_req, res) => {
-    res.json({ ok: true, name: 'gpt-local-bridge', version: '1.0.0', port: activePort, tools: allTools.length });
+    res.json({ ok: true, name: 'gpt-local-bridge', version: '1.0.1', port: activePort, tools: allTools.length });
   });
 
   app.all('/mcp', authorize, express.json({ limit: '4mb' }), async (req, res) => {
@@ -210,7 +210,7 @@ export async function startOmniBridge(options = {}) {
     const imageUri = 'ui://bridge-v3/image-preview-v2.html';
     const mimeType = 'text/html;profile=mcp-app';
     const server = new Server(
-      { name: 'gpt-local-bridge', version: '1.0.0' },
+      { name: 'gpt-local-bridge', version: '1.0.1' },
       {
         capabilities: { tools: {}, ...(imageSupported ? { resources: {} } : {}) },
         instructions: [
