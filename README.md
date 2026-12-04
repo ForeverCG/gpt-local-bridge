@@ -40,7 +40,7 @@ flowchart LR
 ### 1. 检查设备和网页账号
 
 - **电脑**需要 Windows 10/11 x64。工作台依赖 WebView2 Runtime，基础桥服务使用 Node.js 22.13 或更高版本。如果系统缺 WebView2，请使用[微软官方安装程序](https://developer.microsoft.com/microsoft-edge/webview2/)，再打开客户端。
-- **网页账号**需要有创建自定义 MCP 的权限。入口随平台、套餐和工作区配置变化。下载前可先打开[ChatGPT 插件页](https://chatgpt.com/plugins)确认有添加入口，或查看[平台官方说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
+- **网页账号**需要有创建自定义 MCP 的权限。入口随平台、套餐和工作区配置变化。OpenAI 的官方说明列出 Business 和 Enterprise/Edu 工作区，并对创建角色设有要求。下载前可先打开[ChatGPT 插件页](https://chatgpt.com/plugins)确认有添加入口，或查看[平台官方说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
 - **联网**用于按需下载运行依赖，以及网页连接时使用的 HTTPS 通道。设备由学校或公司管理时，请遵循其安装和数据规则。
 
 ### 2. 下载并完整解压
@@ -77,13 +77,13 @@ flowchart LR
 下面的网页步骤由你本人完成。
 
 1. 打开 [ChatGPT「插件」](https://chatgpt.com/plugins)。
-2. 页面有「＋」时，点它进入自定义 MCP 服务器的创建入口。
-3. 为连接命名，例如「GPT 本地桥」。粘贴 GPT 版工作台复制的完整 MCP 地址，认证方式选 **OAuth**，然后创建连接。
+2. 点「＋」，选择「添加自定义 MCP 服务器」（Add custom MCP server）。
+3. 填写名称，例如「GPT 本地桥」。在连接设置里粘贴 GPT 版工作台复制的完整 MCP 地址，认证选 **OAuth**。阅读并确认平台的风险提示，然后点「创建为插件」（Create as a plugin）。
 4. 浏览器打开本地桥的授权页后，先核对域名和当前工作台的接入地址。在工作台「Owner 授权密码」旁点「复制」，粘贴到该授权页，再点「批准连接」。这一步用来允许网页端访问你的桥。请勿把密码贴进聊天、截图或报障内容。
 
 ### 3. 用一次真实读取确认
 
-1. 回到 ChatGPT，打开新聊天，用 `@` 选中刚创建的连接。
+1. 回到 ChatGPT，按网页提示安装或启用刚创建的插件。打开新聊天，用 `@` 选中刚创建的连接。
 2. 默认工作区直接发送下面这句。如果你选了自己的项目目录，把 `首测.txt` 换成已存在的测试文件名。
 
    > 请读取「首测.txt」，只返回正文。找不到就告诉我。
