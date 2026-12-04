@@ -2,7 +2,7 @@
 
 面向 **ChatGPT 网页端**的 Windows 本地 MCP 桥。它配有本机工作台，默认只读，免费使用无需激活码。
 
-[下载 Windows x64 预发布版](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.2.4-rc.5) · [快速开始 PDF](免费版本地桥-新人图文接入说明.pdf) · [反馈问题](https://github.com/ForeverCG/gpt-local-bridge/issues)
+[下载 Windows x64 v1.0.0](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.0) · [快速开始 PDF](免费版本地桥-新人图文接入说明.pdf) · [反馈问题](https://github.com/ForeverCG/gpt-local-bridge/issues)
 
 ## 快速开始
 
@@ -30,7 +30,7 @@ python .\client\prepare-workbench.py .\Workbench.html .\src\console.html
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /t:winexe /platform:x64 /define:GPT_FREE /r:System.Web.Extensions.dll /r:System.Net.Http.dll /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll /resource:Workbench.html,Workbench.html /out:BridgeClient.exe client\DesktopWorkbench.cs client\DesktopSetup.cs client\RouteCheck.cs
 ```
 
-首次运行需要 WebView2 Runtime。公开预发布包的客户端尚未签名，下载后可能遇到 SmartScreen 提示。请先核对下载来源和 Release 中的 SHA-256。
+首次运行需要 WebView2 Runtime。Windows 下载包的客户端尚未签名，下载后可能遇到 SmartScreen 提示。请先核对下载来源和 Release 中的 SHA-256。
 
 ## 许可
 

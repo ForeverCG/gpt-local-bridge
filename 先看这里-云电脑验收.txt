@@ -1,4 +1,4 @@
-本地桥 1.2.4-rc.5 · Windows x64
+本地桥 1.0.0 · Windows x64
 
 1. 选对应的 GPT 或 Gemini 版，完整解压，打开 BridgeClient.exe。首次按提示补齐基础组件。
 2. 启动本地桥，在工作台选 HTTPS 接入方式，复制完整 MCP 地址。

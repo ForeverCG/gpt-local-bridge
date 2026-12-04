@@ -59,6 +59,8 @@ try {
 
   const health = await fetch(base + '/health').then(r => r.json());
   assert.equal(health.ok, true);
+  const manifest = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(health.version, manifest.version);
   assert.equal(health.tools, 19, 'Expected file, project and command tools for this edition');
   async function authorizeClient(loopbackRedirect) {
 
