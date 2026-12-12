@@ -8,7 +8,7 @@
 [![Windows x64](https://img.shields.io/badge/Windows-x64-1264a3)](https://github.com/ForeverCG/gpt-local-bridge/releases/latest)
 [![MIT](https://img.shields.io/badge/license-MIT-486860)](LICENSE)
 
-**[下载 Windows x64 运行包](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.2/gpt-local-bridge-1.0.2-win-x64-runtime.zip)** · [图文速查 PDF](免费版本地桥-新人图文接入说明.pdf) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 运行包](https://github.com/ForeverCG/gpt-local-bridge/releases/download/v1.0.2/gpt-local-bridge-1.0.2-win-x64-runtime.zip)** · [零基础教程](BEGINNER.md) · [版本记录](CHANGELOG.md)
 
 [工作原理与安全](#工作原理与安全) · [首次安装](#首次安装) · [创建连接和首测](#创建连接和首测) · [功能与用法](#功能与用法) · [排查问题](#排查问题) · [更新卸载与反馈](#更新卸载与反馈)
 

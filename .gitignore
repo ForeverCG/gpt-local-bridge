@@ -23,3 +23,15 @@ dist/
 *.dll
 *.pdb
 /Workbench.html
+
+# Generated local development artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+coverage/
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+/*-win-x64-runtime.zip
