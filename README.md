@@ -1,5 +1,7 @@
 # GPT Local Bridge
 
+> **第一次用 GitHub？完全不懂 MCP？[从这里开始：零基础安装指南](BEGINNER.md)**。从找下载文件、解压到首次连接，每一步都有成功标志。已经让 AI 帮忙了？把 [AI 安装协助指南](AGENTS.md) 发给它，让它根据你当前的画面一次带你做一步。
+
 **让 ChatGPT 网页端读取、搜索你指定的 Windows 项目文件。也可以预览项目里的 PNG 和 JPEG。** 用本地工作台管理权限和连接。MIT 开源，免费版无需激活码，首次使用保持默认只读即可。
 
 [![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-14645b)](https://github.com/ForeverCG/gpt-local-bridge/releases/tag/v1.0.2)
